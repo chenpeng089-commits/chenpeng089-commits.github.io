@@ -8,11 +8,15 @@ type Filter = 'all' | ProjectKind;
 
 const filters: { value: Filter; label: string }[] = [
     { value: 'all', label: '全部' },
+    { value: 'system', label: '系统' },
     { value: 'website', label: '网站' },
-    { value: 'visualization', label: '可视化' },
-    { value: 'mobile', label: '移动应用' },
     { value: 'desktop', label: '桌面软件' },
-    { value: 'article', label: '文章' }
+    { value: 'mobile', label: '移动端' },
+    { value: 'visualization', label: '可视化' },
+    { value: 'design-system', label: '设计系统' },
+    { value: 'floor-3d', label: '3D楼层' },
+    { value: 'ai-video', label: 'AI视频' },
+    { value: 'other', label: '其他' }
 ];
 
 const previewCount = 6;
@@ -43,7 +47,7 @@ export function SelectedWork() {
 
             <div className="portfolio-grid" aria-live="polite">
                 {visibleProjects.map((project) => (
-                    <article className="portfolio-card" key={project.slug}>
+                    <article className={`portfolio-card portfolio-card--${project.slug}`} key={project.slug}>
                         <Link className="portfolio-card-art" to={`/projects/${project.slug}`} aria-label={`查看 ${project.title} 案例详情`}>
                             <ProjectArtwork project={project} />
                             <span className="portfolio-card-arrow" aria-hidden="true">↗</span>
@@ -55,7 +59,7 @@ export function SelectedWork() {
                         </div>
                     </article>
                 ))}
-                {visibleProjects.length === 0 && <p className="portfolio-empty">文章内容正在整理，敬请期待。</p>}
+                {visibleProjects.length === 0 && <p className="portfolio-empty">该分类暂无案例。</p>}
             </div>
 
             {filter === 'all' && !expanded && projects.length > previewCount && (

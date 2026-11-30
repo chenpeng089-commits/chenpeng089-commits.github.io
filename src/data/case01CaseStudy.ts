@@ -12,7 +12,9 @@ const metadata = [
 ] as const;
 
 export const case01CaseStudy: CaseStudySection[] = chapters.map((chapter, index) => {
-    const blocks = chapter.blocks as CaseStudyBlock[];
+    const blocks = (chapter.blocks as CaseStudyBlock[]).map((block): CaseStudyBlock => block.type === 'image' && block.src.startsWith('/images/case-01-document/') && /\.png(?:\?|$)/.test(block.src)
+        ? { ...block, src: block.src.replace(/\.png(?=\?|$)/, '.webp'), fullSrc: block.src }
+        : block);
     const firstImage = blocks.find((block) => block.type === 'image');
     if (!firstImage || firstImage.type !== 'image') throw new Error(`Missing image in case 01 chapter ${chapter.title}`);
     return {

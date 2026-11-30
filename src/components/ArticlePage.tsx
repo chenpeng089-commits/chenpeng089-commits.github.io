@@ -38,11 +38,11 @@ export function ArticlePage({ project }: { project: Project }) {
     const [previewIndex, setPreviewIndex] = useState<number | null>(null);
     const closePreview = useCallback(() => setPreviewIndex(null), []);
 
-    return <main className="project-detail project-detail--article" id="top" aria-label={`${project.title} 文章详情`}>
+    return <main className="project-detail project-detail--article" id="top" aria-label={`${project.title} 案例详情`}>
         <ProjectBackButton />
         <header className="article-intro section-shell">
             <div className="article-intro-inner">
-                <span className="eyebrow">ARTICLE / {project.index} · PRODUCT EXPERIENCE</span>
+                <span className="eyebrow">CASE STUDY / {project.index} · DESKTOP SOFTWARE</span>
                 <h1>{project.title}</h1>
                 <p>{project.summary}</p>
                 <ul className="story-tags" aria-label="文章主题">{project.services.map((service) => <li key={service}>{service}</li>)}</ul>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="楼层三维模型查看器">
+  <title>楼层三维模型</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <main id="viewport" aria-label="可旋转、平移和缩放的楼层三维模型"></main>
+  <div id="loading" class="loading">
+    <span class="mark">◇</span>
+    <strong>正在打开楼层模型</strong>
+    <small id="loadingText">读取模型与贴图…</small>
+    <div class="progress"><i id="progress"></i></div>
+  </div>
+  <div id="status" class="status">准备加载</div>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
+

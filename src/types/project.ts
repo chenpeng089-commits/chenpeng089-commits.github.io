@@ -1,4 +1,4 @@
-export type ProjectKind = 'website' | 'visualization' | 'mobile' | 'desktop' | 'article';
+export type ProjectKind = 'system' | 'website' | 'desktop' | 'mobile' | 'visualization' | 'design-system' | 'floor-3d' | 'ai-video' | 'other';
 
 export interface CaseStudyImage {
     src: string;
@@ -8,10 +8,15 @@ export interface CaseStudyImage {
     caption?: string;
 }
 
+export type ProjectMedia =
+    | { type: 'image'; src: string; alt: string }
+    | { type: 'video'; src: string; poster?: string; title: string };
+
 export type CaseStudyBlock =
     | { type: 'paragraph'; text: string }
     | { type: 'subheading'; text: string }
-    | { type: 'image'; src: string; alt: string };
+    | { type: 'image'; src: string; alt: string; fullSrc?: string }
+    | { type: 'viewer'; src: string; title: string };
 
 export interface CaseStudySection {
     id: string;
@@ -50,4 +55,5 @@ export interface Project {
     approach?: string;
     outcome?: string;
     gallery?: string[];
+    media?: ProjectMedia[];
 }

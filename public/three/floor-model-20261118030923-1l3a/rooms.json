@@ -1,0 +1,49 @@
+{
+  "format": "spatial-room-directory",
+  "version": 1,
+  "sceneId": "floor-model-20261118030923-1l3a",
+  "rooms": [
+    {
+      "id": "bec0611b-fdb8-4996-ac1b-b4daaa672dc3",
+      "roomId": "bec0611b-fdb8-4996-ac1b-b4daaa672dc3",
+      "floorId": "",
+      "name": "房间001",
+      "hasSavedView": false
+    },
+    {
+      "id": "460f2757-f892-47df-96a7-ee2b3823a4cf",
+      "roomId": "460f2757-f892-47df-96a7-ee2b3823a4cf",
+      "floorId": "",
+      "name": "房间002",
+      "hasSavedView": false
+    },
+    {
+      "id": "dab23f4e-66ac-42fb-b696-a73ea5d31a87",
+      "roomId": "dab23f4e-66ac-42fb-b696-a73ea5d31a87",
+      "floorId": "",
+      "name": "房间003",
+      "hasSavedView": false
+    },
+    {
+      "id": "4e66d131-ccba-4b2e-ae1c-4234d9150c70",
+      "roomId": "4e66d131-ccba-4b2e-ae1c-4234d9150c70",
+      "floorId": "",
+      "name": "房间004",
+      "hasSavedView": false
+    },
+    {
+      "id": "3f8c7313-a38b-47e2-8ff7-e3ef9717fb5a",
+      "roomId": "3f8c7313-a38b-47e2-8ff7-e3ef9717fb5a",
+      "floorId": "",
+      "name": "房间006",
+      "hasSavedView": false
+    },
+    {
+      "id": "1a9be7e7-d89a-46ab-aee5-6d5d07747446",
+      "roomId": "1a9be7e7-d89a-46ab-aee5-6d5d07747446",
+      "floorId": "",
+      "name": "房间007",
+      "hasSavedView": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "spatial-scene-manifest",
+  "version": 1,
+  "id": "floor-model-20261118030923-1l3a",
+  "name": "floor-model",
+  "roomsUrl": "./rooms.json",
+  "models": [
+    {
+      "id": "primary-model",
+      "url": "./models/floor-model-20261118030923-1l3a.glb",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -8,9 +8,9 @@ import { ProjectBackButton } from './ProjectBackButton';
 export function CaseStudyPage({ project }: { project: Project }) {
     const sections = project.caseStudy ?? [];
     const images = [
-        ...(project.cover ? [{ src: project.cover, alt: project.coverAlt ?? `${project.title} 案例封面` }] : []),
+        ...(project.cover ? [{ src: project.coverFull ?? project.cover, alt: project.coverAlt ?? `${project.title} 案例封面` }] : []),
         ...sections.flatMap((section) => section.blocks
-            ? section.blocks.filter((block) => block.type === 'image').map((block) => ({ src: block.src, alt: block.alt }))
+            ? section.blocks.filter((block) => block.type === 'image').map((block) => ({ src: block.fullSrc ?? block.src, alt: block.alt }))
             : [
                 { src: section.image, alt: section.imageAlt },
                 ...(section.gallery ?? []).map((image) => ({ src: image.src, alt: image.alt })),
@@ -20,7 +20,7 @@ export function CaseStudyPage({ project }: { project: Project }) {
     const closePreview = useCallback(() => setPreviewIndex(null), []);
 
     return (
-        <main className="project-detail project-detail--case-study" id="top" aria-label={`${project.title} 案例详情`}>
+        <main className={`project-detail project-detail--case-study project-detail--${project.slug}`} id="top" aria-label={`${project.title} 案例详情`}>
             <ProjectBackButton />
             <header className="story-intro section-shell">
                 <div className="story-intro-content">
@@ -60,8 +60,13 @@ export function CaseStudyPage({ project }: { project: Project }) {
                                     ? <p className="case-study-rich-paragraph" key={blockIndex}>{block.text}</p>
                                     : block.type === 'subheading'
                                         ? <h3 className="case-study-rich-subheading" key={blockIndex}>{block.text}</h3>
+                                        : block.type === 'viewer'
+                                            ? <div className="case-study-viewer" key={block.src}>
+                                                <iframe src={block.src} title={block.title} loading="lazy" allowFullScreen />
+                                                <div className="case-study-viewer-footer"><span>左键旋转 · 右键平移 · 滚轮缩放</span><a href={block.src} target="_blank" rel="noopener noreferrer">独立窗口查看 ↗</a></div>
+                                            </div>
                                         : <figure className="case-study-figure case-study-rich-image" key={block.src}>
-                                            <button className="case-study-image-button" type="button" onClick={() => setPreviewIndex(images.findIndex((image) => image.src === block.src))} aria-label={`放大查看：${block.alt}`}>
+                                            <button className="case-study-image-button" type="button" onClick={() => setPreviewIndex(images.findIndex((image) => image.src === (block.fullSrc ?? block.src)))} aria-label={`放大查看：${block.alt}`}>
                                                 <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
                                                 <span className="case-study-zoom-hint" aria-hidden="true">↗ 放大查看</span>
                                             </button>

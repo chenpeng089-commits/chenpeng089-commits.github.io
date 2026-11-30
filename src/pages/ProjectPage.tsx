@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { CaseStudyPage } from '../components/CaseStudyPage';
+import { MediaProjectPage } from '../components/MediaProjectPage';
 import { ProjectBackButton } from '../components/ProjectBackButton';
 
 const ArticlePage = lazy(() => import('../components/ArticlePage').then((module) => ({ default: module.ArticlePage })));
@@ -17,8 +18,9 @@ export function ProjectPage() {
         return <main className="section-shell missing-page"><h1>案例尚未添加</h1><Link to="/">返回首页</Link></main>;
     }
 
+    if (project.media?.length) return <MediaProjectPage project={project} />;
     if (project.caseStudy?.length) return <CaseStudyPage project={project} />;
-    if (project.article) return <Suspense fallback={<main className="section-shell missing-page" aria-busy="true">文章加载中…</main>}><ArticlePage project={project} /></Suspense>;
+    if (project.article) return <Suspense fallback={<main className="section-shell missing-page" aria-busy="true">案例加载中…</main>}><ArticlePage project={project} /></Suspense>;
 
     return (
         <main className="project-detail" id="top">

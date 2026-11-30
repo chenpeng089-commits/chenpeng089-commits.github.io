@@ -22,10 +22,11 @@ export function HeroParticles() {
         let pointerX = 0;
         let pointerY = 0;
         let particles: Particle[] = [];
+        let lastDraw = 0;
 
         const resize = () => {
             const bounds = stage.getBoundingClientRect();
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
             width = bounds.width;
             height = bounds.height;
             canvas.width = Math.round(width * ratio);
@@ -42,6 +43,11 @@ export function HeroParticles() {
         };
 
         const draw = (time: number) => {
+            if (time - lastDraw < 32) {
+                frame = requestAnimationFrame(draw);
+                return;
+            }
+            lastDraw = time;
             energy += ((active ? 1 : 0) - energy) * .075;
             context.clearRect(0, 0, width, height);
 
@@ -54,10 +60,10 @@ export function HeroParticles() {
             }
 
             for (const point of particles) {
-                const dx = point.x - pointerX;
-                const dy = point.y - pointerY;
-                const distance = Math.hypot(dx, dy);
-                const influence = Math.max(0, 1 - distance / 250) * energy;
+                const dx = energy > .01 ? point.x - pointerX : 0;
+                const dy = energy > .01 ? point.y - pointerY : 0;
+                const distance = energy > .01 ? Math.hypot(dx, dy) : 0;
+                const influence = energy > .01 ? Math.max(0, 1 - distance / 250) * energy : 0;
                 const pulse = (Math.sin(time * .0011 + point.phase * 7) + 1) / 2;
                 const drift = Math.sin(time * .0008 + point.phase * 5) * 3.5;
                 const push = 28 * influence;

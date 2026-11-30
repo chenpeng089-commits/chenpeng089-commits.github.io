@@ -31,12 +31,12 @@
 
 .portfolio-filters {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     max-width: 1600px;
     margin: clamp(42px, 5vw, 74px) auto 28px;
     padding-bottom: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: visible;
 }
 .portfolio-work:not(.portfolio-work--archive) .portfolio-filters { margin-top: 0; }
 .portfolio-filters::-webkit-scrollbar { display: none; }
@@ -84,6 +84,8 @@
 }
 .portfolio-card-art .project-art { height: 100%; aspect-ratio: auto; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
 .portfolio-card-art:hover .project-art { scale: 1.025; }
+.portfolio-card--floor-25d-model .portfolio-card-art { background: #050505; }
+.portfolio-card--floor-25d-model .project-art--cover img { object-fit: contain; }
 .portfolio-card-arrow {
     position: absolute;
     right: 20px;
