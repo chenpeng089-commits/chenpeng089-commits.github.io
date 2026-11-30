@@ -5,7 +5,7 @@ import { case01CaseStudy } from './case01CaseStudy';
 // 01–03 使用用户提供的项目资料；04–08 是可替换的概念示例。
 export const projects: Project[] = [
     {
-        slug: 'signal', index: '01', title: '工程建设项目审批管理平台',
+        slug: 'hengqin-construction-approval', index: '01', title: '工程建设项目审批管理平台',
         summary: '面向横琴粤澳深度合作区的工程建设审批场景，梳理项目流程与信息呈现，覆盖网厅、审批后台与资质备案管理。',
         category: '政务网站 / UX·UI', context: '横琴粤澳深度合作区', kind: 'website', theme: 'signal',
         cover: '/images/case-01-cover.png',

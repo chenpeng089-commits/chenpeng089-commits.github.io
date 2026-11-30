@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { CaseStudyPage } from '../components/CaseStudyPage';
@@ -10,6 +10,8 @@ const ArticlePage = lazy(() => import('../components/ArticlePage').then((module)
 export function ProjectPage() {
     const { slug } = useParams();
     const project = projects.find((item) => item.slug === slug);
+
+    if (slug === 'signal') return <Navigate to="/projects/hengqin-construction-approval" replace />;
 
     if (!project) {
         return <main className="section-shell missing-page"><h1>案例尚未添加</h1><Link to="/">返回首页</Link></main>;
