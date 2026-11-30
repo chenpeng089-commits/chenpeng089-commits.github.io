@@ -1,0 +1,223 @@
+[
+  {
+    "title": "项目背景",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "横琴粤澳深度合作区工程建设项目审批管理平台项目建设范围包括工改网厅和网厅相关审批管理后台，一期项目需要设计侧介入设计的为工改网厅、网厅审批后台、资质备案管理系统等。改版核心目的是提升用户体验，提高客户满意度。"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-01.png",
+        "alt": "项目背景 · 设计图 1"
+      }
+    ]
+  },
+  {
+    "title": "设计切入",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "工改网厅标准产品已经很久没有改版，直接被客户否决，我们需要复盘问题点，作为后续进行优化升级的重要参考。"
+      },
+      {
+        "type": "paragraph",
+        "text": "对现有产品进行走查和梳理，整理主要问题："
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-02.png?v=5",
+        "alt": "设计切入 · 设计图 2"
+      }
+    ]
+  },
+  {
+    "title": "设计理念沟通碰撞",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "在项目前期设计师和用户进行设计方向沟通，共同探寻设计理念，定下设计基调。"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-03.png",
+        "alt": "设计理念沟通碰撞 · 设计图 3"
+      }
+    ]
+  },
+  {
+    "title": "设计策略制定",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "围绕交互体验和视觉体验置顶核心策略。交互侧重点在用符合用户心智和降低认知成本，可以从高效信息传达、操作简单高效、信息及时反馈、体验一致性出发；视觉侧重点在用创造美观舒适的视觉感受、传递品牌价值，从视觉风格换新、品牌感知贯穿、情感化表达、无障碍设计方面着手。"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-04.png",
+        "alt": "设计策略制定 · 设计图 4"
+      }
+    ]
+  },
+  {
+    "title": "视觉设计理念",
+    "blocks": [
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-05.png",
+        "alt": "视觉设计理念 · 设计图 5"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-06.png",
+        "alt": "视觉设计理念 · 设计图 6"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-07.png",
+        "alt": "视觉设计理念 · 设计图 7"
+      }
+    ]
+  },
+  {
+    "title": "设计方案落地",
+    "blocks": [
+      {
+        "type": "subheading",
+        "text": "首页改造"
+      },
+      {
+        "type": "paragraph",
+        "text": "信息分层、重构秩序梳理场景中的功能层级，对信息内容进行合理分组，使主要内容更加突出，信息呈现更加有序。"
+      },
+      {
+        "type": "paragraph",
+        "text": "1、结构创新，以项目申报和管理为核心，二级信息统一安置。提供一种场景容器，容纳网站二级页面信息，核心页面区域留给项目申报和管理。"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-08.png",
+        "alt": "设计方案落地 · 设计图 8"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-09.png",
+        "alt": "设计方案落地 · 设计图 9"
+      },
+      {
+        "type": "paragraph",
+        "text": "2、内容聚合&节点外露：流程中的核心节点整合在项目卡片中，加强用户感知，方便用户触达关键流程"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-10.png",
+        "alt": "设计方案落地 · 设计图 10"
+      },
+      {
+        "type": "paragraph",
+        "text": "3、待办事项强提醒。对于必须处理的事项主动提醒，强化用户感知，相比收纳到消息中心的方式进一步节省操作步长"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-11.png",
+        "alt": "设计方案落地 · 设计图 11"
+      },
+      {
+        "type": "paragraph",
+        "text": "4、为新用户提供考虑。为新手用户提供引导，减少其他信息干扰"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-12.png",
+        "alt": "设计方案落地 · 设计图 12"
+      },
+      {
+        "type": "subheading",
+        "text": "流程改造"
+      },
+      {
+        "type": "paragraph",
+        "text": "关注业务主流程效率的提升，思考对用户的人文关怀，通过设计降低用户的身心负担，为用户营造一个高效、亲和的使用体验"
+      },
+      {
+        "type": "paragraph",
+        "text": "1、流程引导和帮助"
+      },
+      {
+        "type": "paragraph",
+        "text": "将复杂业务打散重组，提炼为4个核心操作流程，相比原产品的分段和多步骤操作有效较少步长； 为每个环节提供常驻的申报助手，直达当前页面问题；对话式界面结合IP形象和文案传递亲和的情感体验；"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-13.png?v=3",
+        "alt": "设计方案落地 · 设计图 13"
+      },
+      {
+        "type": "paragraph",
+        "text": "2、复杂表单提效"
+      },
+      {
+        "type": "paragraph",
+        "text": "表单分段，提供锚点导航，方便快速触达，最多展开一个，减少页面过长观感； 表单内容采用斑马纹分割，减少较多字段识别压力； 分段自动校验，帮助用户识别各段表单是否填写完毕，避免统一验证导致错误项较多且定位分散； 相同信息自动带入，减少输入操作；"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-14.png?v=3",
+        "alt": "设计方案落地 · 设计图 14"
+      },
+      {
+        "type": "paragraph",
+        "text": "3、减少页面跳转或弹出"
+      },
+      {
+        "type": "paragraph",
+        "text": "对信息内容进行优先级排序，非重要信息考虑折叠等形式进行隐藏，较少页面信息复杂度； 减少弹窗使用，提升操作的流畅度；"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-15.png",
+        "alt": "设计方案落地 · 设计图 15"
+      }
+    ]
+  },
+  {
+    "title": "部分设计稿",
+    "blocks": [
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-16.png",
+        "alt": "部分设计稿 · 设计图 16"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-17.png",
+        "alt": "部分设计稿 · 设计图 17"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-18.png",
+        "alt": "部分设计稿 · 设计图 18"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-19.png",
+        "alt": "部分设计稿 · 设计图 19"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-20.png",
+        "alt": "部分设计稿 · 设计图 20"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-21.png",
+        "alt": "部分设计稿 · 设计图 21"
+      },
+      {
+        "type": "image",
+        "src": "/images/case-01-document/image-22.png",
+        "alt": "部分设计稿 · 设计图 22"
+      }
+    ]
+  }
+]

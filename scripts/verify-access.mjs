@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { randomBytes, scryptSync } from 'node:crypto';
+
+const originalCwd = process.cwd();
+const testDir = mkdtempSync(join(tmpdir(), 'portfolio-access-test-'));
+const password = 'local-test-password';
+const salt = randomBytes(16).toString('hex');
+writeFileSync(join(testDir, '.env.local'), `ADMIN_PASSWORD_HASH=${salt}:${scryptSync(password, salt, 64).toString('hex')}\n`);
+mkdirSync(join(testDir, 'data'));
+process.chdir(testDir);
+const { createAccessMiddleware } = await import('../server/access.mjs?test=' + Date.now());
+const middleware = createAccessMiddleware();
+const server = createServer((req, res) => middleware(req, res, () => res.writeHead(200, { 'Content-Type': 'text/plain' }).end('CONTENT')));
+await new Promise((done) => server.listen(0, '127.0.0.1', done));
+const base = `http://127.0.0.1:${server.address().port}`;
+const post = (path, data, cookie) => fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: JSON.stringify(data) });
+
+try {
+    assert.equal((await fetch(base + '/')).status, 200);
+    const wrong = await post('/api/access/admin', { password: 'wrong' });
+    assert.equal(wrong.status, 401);
+    const admin = await post('/api/access/admin', { password });
+    assert.equal(admin.status, 200);
+    const adminCookie = admin.headers.get('set-cookie')?.match(/portfolio_admin=[^;]+/)?.[0];
+    assert.ok(adminCookie);
+    assert.equal((await post('/api/access/visibility', { mode: 'private' })).status, 403);
+    assert.equal((await post('/api/access/visibility', { mode: 'private' }, adminCookie)).status, 200);
+    const gate = await fetch(base + '/', { headers: { Accept: 'text/html' } });
+    assert.match(await gate.text(), /此网站当前为私密访问/);
+    assert.equal((await fetch(base + '/images/example.png')).status, 401);
+    assert.equal((await fetch(base + '/api/access/logs')).status, 403);
+    const visitor = await post('/api/access/unlock', { password });
+    assert.equal(visitor.status, 200);
+    const visitorCookie = visitor.headers.get('set-cookie')?.match(/portfolio_access=[^;]+/)?.[0];
+    assert.ok(visitorCookie);
+    assert.equal((await fetch(base + '/images/example.png', { headers: { Cookie: visitorCookie } })).status, 200);
+    assert.equal((await post('/api/access/visit', { path: '/projects' }, visitorCookie)).status, 204);
+    assert.equal((await post('/api/access/visitor-password', { password: 'new-visitor-password' }, adminCookie)).status, 200);
+    assert.equal((await fetch(base + '/images/example.png', { headers: { Cookie: visitorCookie } })).status, 401);
+    assert.equal((await post('/api/access/unlock', { password })).status, 200);
+    assert.equal((await post('/api/access/unlock', { password: 'new-visitor-password' })).status, 200);
+    const logs = await fetch(base + '/api/access/logs', { headers: { Cookie: adminCookie } });
+    const logData = await logs.json();
+    assert.equal(logs.status, 200);
+    assert.ok(logData.visits.some((visit) => visit.path === '/projects' && visit.ip));
+    const publicResponse = await post('/api/access/visibility', { mode: 'public', duration: 'week' }, adminCookie);
+    assert.equal(publicResponse.status, 200);
+    assert.equal((await fetch(base + '/images/example.png')).status, 200);
+    const stateFile = join(testDir, 'data/access.json');
+    const saved = JSON.parse(readFileSync(stateFile, 'utf8'));
+    saved.publicUntil = new Date(Date.now() - 1000).toISOString();
+    writeFileSync(stateFile, JSON.stringify(saved));
+    const expired = await fetch(base + '/', { headers: { Accept: 'text/html' } });
+    assert.match(await expired.text(), /此网站当前为私密访问/);
+    console.log('Access integration checks passed.');
+} finally {
+    await new Promise((done) => server.close(done));
+    process.chdir(originalCwd);
+    if (resolve(testDir).startsWith(resolve(tmpdir()) + '\\')) rmSync(testDir, { recursive: true, force: true });
+}

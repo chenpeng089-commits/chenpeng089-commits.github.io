@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+data/access.json
+data/access-log.jsonl
+.preview-*/
+.preview-*.png
+.vscode/

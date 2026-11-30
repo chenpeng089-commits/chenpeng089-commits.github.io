@@ -1,0 +1,38 @@
+.access-overlay { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 20px; background: #000c; backdrop-filter: blur(12px); }
+.access-dialog { width: min(100%, 720px); max-height: min(90svh, 900px); padding: clamp(24px, 4vw, 42px); overflow-y: auto; border: 1px solid #465761; border-radius: 18px; color: #f1f4f5; background: #10171b; box-shadow: 0 30px 100px #000b; }
+.access-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.access-dialog .eyebrow { color: #a7d2e5; }
+.access-dialog-top button { width: 38px; height: 38px; border: 1px solid #65737a; border-radius: 50%; color: #fff; background: #182229; cursor: pointer; }
+.access-dialog h2 { margin: 25px 0 14px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.15; letter-spacing: -.04em; }
+.access-dialog p { color: #aab9c1; line-height: 1.7; }
+.access-dialog form { display: grid; gap: 12px; margin-top: 28px; }
+.access-dialog label { color: #e6eef1; font-size: .85rem; font-weight: 700; }
+.access-dialog input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #61727a; border-radius: 8px; color: #fff; background: #080c0f; font-size: 1rem; }
+.access-dialog button { font: inherit; }
+.access-primary { min-height: 48px; border: 0; border-radius: 8px; color: #071015; background: #a7d2e5; font-weight: 700 !important; cursor: pointer; }
+.access-dialog button:disabled { opacity: .45; cursor: default; }
+.access-current { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; margin: 30px 0; padding: 24px; border: 1px solid #3b515e; border-radius: 12px; background: #15242c; }
+.access-current span { color: #acbec8; font-size: .9rem; }
+.access-current strong { color: #a7d2e5; }
+.access-current small { grid-column: 1 / -1; color: #aab9c1; }
+.access-duration-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 16px 0 34px; }
+.access-duration-buttons button, .access-logs-heading button, .access-log-pages button { min-height: 44px; padding: 9px 12px; border: 1px solid #566771; border-radius: 8px; color: #f2f5f6; background: #1a252b; cursor: pointer; }
+.access-duration-buttons button:hover:not(:disabled), .access-logs-heading button:hover:not(:disabled), .access-log-pages button:hover:not(:disabled) { border-color: #a7d2e5; background: #253741; }
+.access-visitor-form { margin: 0 0 32px !important; padding: 24px 0; border-top: 1px solid #ffffff26; border-bottom: 1px solid #ffffff26; }
+.access-visitor-form p { margin: 0; font-size: .85rem; }
+.access-visitor-form > div { display: flex; gap: 9px; }
+.access-visitor-form > div input { flex: 1; min-width: 0; }
+.access-visitor-form > div button { min-width: 112px; border: 1px solid #566771; border-radius: 8px; color: #f2f5f6; background: #1a252b; cursor: pointer; }
+.access-logs-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #ffffff26; }
+.access-logs-heading button { min-width: 126px; }
+.access-logs { margin-top: 18px; }
+.access-logs p { margin: 0 0 12px; font-size: .82rem; }
+.access-logs-scroll { max-height: 320px; overflow: auto; border: 1px solid #ffffff24; border-radius: 8px; }
+.access-logs table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: .78rem; }
+.access-logs th, .access-logs td { padding: 10px 12px; border-bottom: 1px solid #ffffff18; text-align: left; white-space: nowrap; }
+.access-logs th { position: sticky; top: 0; background: #233039; }
+.access-logs td:nth-child(3) { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.access-log-pages { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; color: #acbec8; font-size: .8rem; }
+.access-error { color: #ffaaa8 !important; font-size: .85rem; }
+.access-message { color: #a7d2e5 !important; font-size: .85rem; }
+@media (max-width: 650px) { .access-duration-buttons { grid-template-columns: repeat(2, 1fr); } .access-dialog { max-height: 94svh; } }
