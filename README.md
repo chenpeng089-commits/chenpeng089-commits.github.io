@@ -1,5 +1,9 @@
 # 设计师个人作品集
 
+## GitHub Pages 发布
+
+推送到 `main` 后，`.github/workflows/deploy-pages.yml` 会构建 Vite 项目并发布 `dist/`。GitHub Pages 版本使用哈希路由（例如 `/#/projects`），可直接打开案例页面。GitHub Pages 只能托管静态文件，不能运行本项目的 Node 访问控制与访客日志服务；需要这些功能时请使用支持 Node 的服务器部署。
+
 案例一的正文现由 `src/content/case-01.json` 驱动，按七个章节展示用户提供的项目资料及 22 张本地图；图片位于 `public/images/case-01-document/`。重新导入素材可运行 `node scripts/import-case-01.mjs <源文件路径>`。
 
 基础工程使用 React、TypeScript、Vite 和 React Router。首页首屏左侧介绍陈鹏对数字产品界面逻辑与用户体验的关注，右侧以动态流程插画呈现需求梳理、原型推演、视觉表达与重构落地；背景保留科技暗纹、漂浮粒子与鼠标响应。首页精选案例默认展示 6 项，“查看全部项目”跳转至 `/projects`，该页展示全部 8 项并支持分类筛选。前三个案例使用用户提供的项目资料：工程建设审批平台来自 `cases/项目经验分享.md`，CIM+城市驾驶舱来自 `cases/CIM+城市驾驶舱设计案例分享.md`，造价软件产品升级文章来自 `src/content/case-03.md`；其余 5 项仍为演示内容。站点英文署名为 `By Arlo Chen`。

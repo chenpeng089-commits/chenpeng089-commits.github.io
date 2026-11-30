@@ -8,6 +8,7 @@ export function SiteHeader() {
     const clicks = useRef({ count: 0, time: 0 });
 
     function handleBrandClick(event: MouseEvent<HTMLAnchorElement>) {
+        if (import.meta.env.VITE_STATIC_HOSTING === 'true') return;
         const now = Date.now();
         clicks.current.count = now - clicks.current.time < 900 ? clicks.current.count + 1 : 1;
         clicks.current.time = now;
@@ -25,7 +26,7 @@ export function SiteHeader() {
             <nav className="header-nav" aria-label="主导航"><NavLink to="/">首页</NavLink><NavLink to="/projects">项目案例</NavLink><NavLink to="/#about">关于</NavLink></nav>
             <NavLink className="header-cta" to="/#contact">联系我 <span aria-hidden="true">↗</span></NavLink>
         </header>
-        {settingsOpen && <AccessSettings onClose={() => setSettingsOpen(false)} />}
+        {import.meta.env.VITE_STATIC_HOSTING !== 'true' && settingsOpen && <AccessSettings onClose={() => setSettingsOpen(false)} />}
         </>
     );
 }

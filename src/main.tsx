@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
 import { App } from './App';
 import './styles/base.css';
 import './styles/dark.css';
@@ -12,8 +12,11 @@ import './styles/access.css';
 
 // A fresh page load always starts at the page introduction. In-app hash navigation
 // remains available after React mounts.
+const staticHosting = import.meta.env.VITE_STATIC_HOSTING === 'true';
+const Router = staticHosting ? HashRouter : BrowserRouter;
+
 window.history.scrollRestoration = 'manual';
-if (window.location.hash) {
+if (!staticHosting && window.location.hash) {
     window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
 }
 window.scrollTo({ top: 0, behavior: 'instant' });
@@ -24,8 +27,8 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
-        <BrowserRouter>
+        <Router>
             <App />
-        </BrowserRouter>
+        </Router>
     </React.StrictMode>
 );

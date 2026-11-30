@@ -5,6 +5,7 @@ export function VisitTracker() {
     const location = useLocation();
     const lastVisit = useRef({ initialized: false, path: '' });
     useEffect(() => {
+        if (import.meta.env.VITE_STATIC_HOSTING === 'true') return;
         if (!lastVisit.current.initialized) {
             lastVisit.current = { initialized: true, path: location.pathname };
             return;
