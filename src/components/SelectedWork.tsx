@@ -17,25 +17,18 @@ const filters: { value: Filter; label: string }[] = [
 
 const previewCount = 6;
 
-export function SelectedWork({ showAll = false }: { showAll?: boolean }) {
+export function SelectedWork() {
     const [filter, setFilter] = useState<Filter>('all');
+    const [expanded, setExpanded] = useState(false);
     const filteredProjects = filter === 'all' ? projects : projects.filter((project) => project.kind === filter);
-    const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, previewCount);
+    const visibleProjects = filter === 'all' && !expanded ? filteredProjects.slice(0, previewCount) : filteredProjects;
 
     function selectFilter(nextFilter: Filter) {
         setFilter(nextFilter);
     }
 
     return (
-        <section className={`portfolio-work section-shell${showAll ? ' portfolio-work--archive' : ''}`} id={showAll ? undefined : 'work'} aria-labelledby={showAll ? 'work-title' : undefined} aria-label={showAll ? undefined : '精选案例'}>
-            {showAll && <div className="portfolio-work-heading">
-                <div>
-                    <span className="eyebrow">PROJECT ARCHIVE / {String(projects.length).padStart(2, '0')} PROJECTS</span>
-                    <h2 id="work-title">项目案例<span> / All Projects</span></h2>
-                </div>
-                <p>浏览全部项目记录，按类型找到感兴趣的案例。</p>
-            </div>}
-
+        <section className="portfolio-work section-shell" id="work" aria-label="项目案例">
             <div className="portfolio-filters" role="group" aria-label="按项目类型筛选">
                 {filters.map((item) => (
                     <button
@@ -65,10 +58,10 @@ export function SelectedWork({ showAll = false }: { showAll?: boolean }) {
                 {visibleProjects.length === 0 && <p className="portfolio-empty">文章内容正在整理，敬请期待。</p>}
             </div>
 
-            {!showAll && projects.length > previewCount && (
-                <Link className="portfolio-more" to="/projects">
-                    查看全部项目<span aria-hidden="true">↗</span>
-                </Link>
+            {filter === 'all' && !expanded && projects.length > previewCount && (
+                <button className="portfolio-more" type="button" onClick={() => setExpanded(true)} aria-label={`查看更多项目，展开剩余 ${projects.length - previewCount} 个案例`}>
+                    查看更多项目<span aria-hidden="true">↓</span>
+                </button>
             )}
         </section>
     );

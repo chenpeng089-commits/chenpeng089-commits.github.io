@@ -166,6 +166,22 @@ body, .project-detail { background: var(--bg); }
 .contact-section h2 em { color: var(--accent-strong); }
 .contact-section p { color: var(--muted); }
 .contact-star { color: #8fc4df10; }
+.designer-intro {
+    min-height: 460px;
+    padding-block: clamp(92px, 10vw, 150px);
+    scroll-margin-top: 88px;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    background: var(--bg);
+}
+.designer-intro .eyebrow { color: var(--accent-strong); }
+.designer-intro h2 {
+    margin: 30px 0 24px;
+    font-size: clamp(3rem, 7vw, 7rem);
+    line-height: 1.1;
+    letter-spacing: -.06em;
+}
+.designer-intro p { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.8; }
 .site-footer { color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
 
 .project-intro-top { color: var(--muted); }
@@ -173,7 +189,7 @@ body, .project-detail { background: var(--bg); }
 .case-story article > span, .next-project a span { color: var(--accent-strong); }
 .project-intro-main p, .case-overview > p, .case-story p, .service-list { color: #bac6ce; }
 .case-overview h2 span { color: var(--accent-strong); }
-.case-story { background: var(--surface-soft); }
+.case-story { background: transparent; }
 .case-story article, .next-project { border-color: var(--line); }
 .gallery-type { color: #ecf4f8; background: #121b22; }
 .gallery-type--form { color: #ecf4f8; background: #1c1d20; }
@@ -186,13 +202,14 @@ body, .project-detail { background: var(--bg); }
     z-index: 45;
     top: calc(88px + clamp(18px, 3vw, 36px));
     left: clamp(18px, 3vw, 36px);
-    display: inline-flex;
+    display: inline-grid;
+    place-items: center;
     align-items: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 0 18px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
     border: 1px solid #5b5b5b;
-    border-radius: 100px;
+    border-radius: 50%;
     color: var(--text);
     background: #101010e8;
     box-shadow: 0 10px 30px #0008;
@@ -204,7 +221,7 @@ body, .project-detail { background: var(--bg); }
     transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 .story-back:hover { border-color: var(--accent-strong); background: #202020f2; transform: translateY(-3px); }
-.story-back span { color: var(--accent-strong); font-size: 1.2rem; line-height: 1; }
+.story-back svg { color: var(--accent-strong); }
 .story-intro {
     display: flex;
     align-items: center;

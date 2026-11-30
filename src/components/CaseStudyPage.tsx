@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../types/project';
+import { projects } from '../data/projects';
 import { CaseImageLightbox } from './CaseImageLightbox';
 import { ProjectBackButton } from './ProjectBackButton';
 
@@ -31,13 +32,6 @@ export function CaseStudyPage({ project }: { project: Project }) {
                     </ul>
                 </div>
             </header>
-            <nav className="case-study-nav section-shell" aria-label="案例章节">
-                <div className="case-study-nav-inner">
-                    {sections.map((section) => (
-                        <a href={`#${section.id}`} key={section.id}><span>{section.number}</span>{section.jumpLabel ?? section.title}</a>
-                    ))}
-                </div>
-            </nav>
             <div className="case-study-body">
                 {project.cover && <div className="case-study-cover section-shell">
                     <figure className="case-study-figure">
@@ -47,6 +41,12 @@ export function CaseStudyPage({ project }: { project: Project }) {
                         </button>
                     </figure>
                 </div>}
+                <div className="case-study-layout section-shell">
+                    <nav className="article-toc" aria-label="案例目录">
+                        <span className="eyebrow">CONTENTS / 目录</span>
+                        {sections.filter((section) => /^\d+$/.test(section.number)).map((section) => <a href={`#${section.id}`} key={section.id}><span>{section.number}</span>{section.jumpLabel ?? section.title}</a>)}
+                    </nav>
+                    <div className="case-study-chapters">
                 {sections.map((section, index) => (
                     <section className="case-study-section section-shell" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
                         <div className="case-study-section-inner">
@@ -85,8 +85,10 @@ export function CaseStudyPage({ project }: { project: Project }) {
                         </div>
                     </section>
                 ))}
+                    </div>
+                </div>
             </div>
-            <div className="next-project section-shell"><span className="eyebrow">CONTINUE EXPLORING</span><Link to="/projects">浏览全部案例 <span aria-hidden="true">↗</span></Link></div>
+            <div className="next-project section-shell"><span className="eyebrow">CONTINUE EXPLORING</span><Link to={`/projects/${projects[(projects.indexOf(project) + 1) % projects.length].slug}`}>下一个案例 <span aria-hidden="true">↗</span></Link></div>
             {previewIndex !== null && <CaseImageLightbox images={images} index={previewIndex} onIndexChange={setPreviewIndex} onClose={closePreview} />}
         </main>
     );

@@ -57,6 +57,10 @@ img {
     padding-inline: max(clamp(22px, 5vw, 86px), calc((100vw - 1600px) / 2));
 }
 
+.project-detail .section-shell {
+    padding-inline: max(clamp(22px, 5vw, 86px), calc((100vw - 1400px) / 2));
+}
+
 .eyebrow {
     font: 700 .75rem/1.5 "Courier New", monospace;
     letter-spacing: .09em;
@@ -64,14 +68,15 @@ img {
 }
 
 .site-header {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 32px;
     min-height: 88px;
     padding-inline: max(clamp(22px, 5vw, 86px), calc((100vw - 1600px) / 2));
     border-bottom: 1px solid #c9cbc5;
 }
+.site-header::after { content: ""; }
 
 .site-brand {
     display: inline-flex;
@@ -563,7 +568,7 @@ img {
     color: #3249df;
     font-weight: 700;
 }
-.project-inline-back { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.project-inline-back { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; cursor: pointer; }
 
 .project-intro-main {
     display: grid;
@@ -724,7 +729,7 @@ img {
 }
 
 .next-project a {
-    font-size: clamp(2rem, 5vw, 5rem);
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
     font-weight: bold;
     letter-spacing: -.07em;
 }
@@ -750,10 +755,12 @@ img {
 
 @media (max-width: 700px) {
     .site-header {
+        display: flex;
         flex-wrap: wrap;
         gap: 0 16px;
         padding-block: 14px 0;
     }
+    .site-header::after { display: none; }
 
     .site-brand {
         font-size: 1.1rem;
@@ -768,12 +775,15 @@ img {
     }
 
     .header-nav {
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
         order: 3;
         width: 100%;
         margin-top: 10px;
         border-top: 1px solid #c9cbc5;
     }
+    .header-nav a { justify-content: center; }
 
     .section-title-row {
         display: block;

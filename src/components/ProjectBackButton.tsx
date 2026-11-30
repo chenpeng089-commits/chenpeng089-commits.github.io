@@ -21,7 +21,7 @@ export function ProjectBackButton({ className = 'story-back' }: { className?: st
         navigate('/');
     }
 
-    return <button className={className} type="button" onClick={goBack}>
-        <span aria-hidden="true">←</span> 返回上一页
+    return <button className={className} type="button" onClick={goBack} aria-label="返回上一页" title="返回上一页">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </button>;
 }

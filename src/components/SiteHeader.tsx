@@ -23,8 +23,7 @@ export function SiteHeader() {
         <>
         <header className="site-header">
             <NavLink className="site-brand" to="/" aria-label="Arlo Chen，返回首页" onClick={handleBrandClick}><span className="brand-symbol" aria-hidden="true">✳</span><span className="brand-by">By</span><span>Arlo Chen</span></NavLink>
-            <nav className="header-nav" aria-label="主导航"><NavLink to="/">首页</NavLink><NavLink to="/projects">项目案例</NavLink><NavLink to="/#about">关于</NavLink></nav>
-            <NavLink className="header-cta" to="/#contact">联系我 <span aria-hidden="true">↗</span></NavLink>
+            <nav className="header-nav" aria-label="主导航"><NavLink to="/">首页</NavLink><NavLink to="/#work">项目案例</NavLink><NavLink to="/#contact">联系我</NavLink></nav>
         </header>
         {import.meta.env.VITE_STATIC_HOSTING !== 'true' && settingsOpen && <AccessSettings onClose={() => setSettingsOpen(false)} />}
         </>

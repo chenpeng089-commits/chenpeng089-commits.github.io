@@ -3,6 +3,22 @@
 .project-detail--case-study .story-intro h1 { max-width: 1400px; }
 .project-detail--case-study .story-intro p { max-width: 900px; }
 
+.case-study-layout, .concept-layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    gap: clamp(36px, 4vw, 72px);
+    align-items: start;
+}
+.case-study-chapters, .concept-chapters { min-width: 0; }
+.case-study-layout .article-toc, .concept-layout .article-toc { margin-top: clamp(80px, 8vw, 140px); }
+.case-study-layout .case-study-section { padding-inline: 0; }
+.case-study-layout .case-study-section:first-child { padding-top: clamp(80px, 8vw, 140px); }
+.concept-layout > .article-toc { margin-top: clamp(85px, 10vw, 150px); }
+.concept-layout .case-overview, .concept-layout .case-story, .concept-layout .case-gallery { scroll-margin-top: 110px; }
+.concept-layout .case-overview { grid-template-columns: 1fr 1fr; }
+.concept-layout .case-overview .service-list { grid-column: 1 / -1; }
+.concept-layout .case-story article { grid-template-columns: minmax(70px, .4fr) minmax(140px, 1fr) minmax(0, 1.5fr); }
+
 .case-study-nav {
     border-bottom: 1px solid var(--line);
 }
@@ -35,7 +51,6 @@
     border-bottom: 1px solid var(--line);
 }
 .case-study-cover { padding-block: clamp(36px, 5vw, 72px); }
-.case-study-section:nth-child(even) { background: #0a0d10; }
 .case-study-section-inner { width: 100%; max-width: 1600px; margin-inline: auto; }
 .case-study-section-heading {
     max-width: 1600px;
@@ -217,6 +232,12 @@
     text-align: center;
 }
 
+@media (max-width: 900px) {
+    .case-study-layout, .concept-layout { grid-template-columns: 1fr; gap: 32px; }
+    .case-study-layout .article-toc, .concept-layout .article-toc { margin-top: 32px; }
+    .concept-layout .case-overview { grid-template-columns: 1fr; }
+    .concept-layout .case-story article { grid-template-columns: 1fr; }
+}
 @media (max-width: 700px) {
     .project-detail--case-study .story-intro { min-height: min(66.67svh, 680px); }
     .case-study-nav-inner { min-height: 70px; gap: 26px; }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Project } from '../types/project';
+import { projects } from '../data/projects';
 import { CaseImageLightbox } from './CaseImageLightbox';
 import { ProjectBackButton } from './ProjectBackButton';
 import case03Article from '../content/case-03.md?raw';
@@ -69,7 +70,7 @@ export function ArticlePage({ project }: { project: Project }) {
                 }}>{article}</ReactMarkdown>
             </article>
         </div>
-        <div className="next-project section-shell"><span className="eyebrow">CONTINUE EXPLORING</span><Link to="/projects">浏览全部案例 <span aria-hidden="true">↗</span></Link></div>
+        <div className="next-project section-shell"><span className="eyebrow">CONTINUE EXPLORING</span><Link to={`/projects/${projects[(projects.indexOf(project) + 1) % projects.length].slug}`}>下一个案例 <span aria-hidden="true">↗</span></Link></div>
         {previewIndex !== null && <CaseImageLightbox images={images} index={previewIndex} onIndexChange={setPreviewIndex} onClose={closePreview} />}
     </main>;
 }
