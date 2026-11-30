@@ -59,18 +59,7 @@ body, .project-detail { background: var(--bg); }
     content: "";
     animation: hero-grid-drift 26s linear infinite;
 }
-.home-hero--centered::after {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 35%, #85c4e00b 50%, transparent 65%);
-    background-size: 220% 100%;
-    pointer-events: none;
-    content: "";
-    animation: hero-scan 14s ease-in-out infinite;
-}
 @keyframes hero-grid-drift { to { background-position: 76px 76px, 76px 76px, 76px 76px; } }
-@keyframes hero-scan { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 .hero-particles { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .home-hero--centered .hero-main {
     position: relative;
@@ -122,8 +111,7 @@ body, .project-detail { background: var(--bg); }
 .home-hero--centered .hero-actions { justify-content: center; margin-top: 40px; }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-hero--centered::before,
-    .home-hero--centered::after { animation: none; }
+    .home-hero--centered::before { animation: none; }
 }
 
 .work-section { border-color: var(--line); background: var(--surface-soft); }
