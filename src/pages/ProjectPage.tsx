@@ -2,9 +2,10 @@ import { lazy, Suspense } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { ProjectArtwork } from '../components/ProjectArtwork';
+import { ProjectBackButton } from '../components/ProjectBackButton';
 import { CaseStudyPage } from '../components/CaseStudyPage';
 import { MediaProjectPage } from '../components/MediaProjectPage';
-import { ProjectBackButton } from '../components/ProjectBackButton';
+import { ProjectDetailIntro } from '../components/ProjectDetailIntro';
 
 const ArticlePage = lazy(() => import('../components/ArticlePage').then((module) => ({ default: module.ArticlePage })));
 
@@ -24,10 +25,8 @@ export function ProjectPage() {
 
     return (
         <main className="project-detail" id="top">
-            <header className="project-intro section-shell" data-reveal>
-                <div className="project-intro-top"><ProjectBackButton className="project-inline-back" /><span>PROJECT / {project.index}</span><span>概念演示{project.year ? ` · ${project.year}` : ''}</span></div>
-                <div className="project-intro-main"><div><span className="eyebrow">CASE STUDY — {project.category}</span><h1>{project.title}</h1></div><p>{project.summary}</p></div>
-            </header>
+            <ProjectBackButton />
+            <ProjectDetailIntro project={project} />
             <div className="detail-art-wrap section-shell" data-reveal><ProjectArtwork project={project} /></div>
             <div className="concept-layout section-shell">
                 <nav className="article-toc" aria-label="案例目录">

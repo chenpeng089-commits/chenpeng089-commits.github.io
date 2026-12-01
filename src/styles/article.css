@@ -1,10 +1,5 @@
-.project-detail--article { background: #080808; text-align: left; }
-.article-intro { padding-top: clamp(180px, 18vw, 280px); padding-bottom: clamp(80px, 9vw, 140px); border-bottom: 1px solid var(--line); }
-.article-intro-inner { max-width: 1600px; margin-inline: auto; }
-.article-intro .eyebrow { color: var(--accent-strong); }
-.article-intro h1 { max-width: 1300px; margin: 28px 0; font-size: clamp(3.4rem, 7vw, 8.5rem); line-height: 1.1; letter-spacing: -.06em; text-wrap: balance; }
-.article-intro p { max-width: 920px; margin: 0 0 30px; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.4rem); line-height: 1.75; }
-.article-cover { padding-block: clamp(32px, 5vw, 80px); }
+.project-detail--article { background: var(--bg); text-align: left; }
+.article-cover { padding-bottom: var(--detail-first-media-gap); }
 .article-cover-button { position: relative; display: block; width: 100%; max-width: 1600px; margin-inline: auto; padding: 0; overflow: hidden; border: 1px solid #ffffff20; border-radius: 12px; background: #e8edf2; cursor: zoom-in; }
 .article-cover-button img { display: block; width: 100%; height: auto; }
 .article-cover-button span,
@@ -12,7 +7,7 @@
 .article-cover-button:hover span, .article-cover-button:focus-visible span,
 .article-image-button:hover span, .article-image-button:focus-visible span { opacity: 1; }
 .article-layout { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: clamp(48px, 6vw, 120px); padding-top: clamp(30px, 6vw, 90px); padding-bottom: 140px; }
-.article-toc { position: sticky; top: 200px; align-self: start; display: grid; gap: 4px; }
+.article-toc { position: sticky; top: 120px; align-self: start; display: grid; gap: 4px; }
 .article-toc .eyebrow { margin-bottom: 24px; color: var(--accent-strong); }
 .article-toc a { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid #ffffff1a; color: var(--muted); font-size: .9rem; transition: color .2s ease; }
 .article-toc a:hover { color: var(--text); }
@@ -43,8 +38,6 @@
     .article-content h2 { margin-top: 72px; }
 }
 @media (max-width: 700px) {
-    .article-intro { padding-top: 190px; padding-bottom: 66px; }
-    .article-intro h1 { font-size: clamp(2.6rem, 10vw, 4.2rem); }
     .article-layout { padding-bottom: 90px; }
     .article-content { font-size: .95rem; }
     .article-content h2 { margin-top: 64px; }

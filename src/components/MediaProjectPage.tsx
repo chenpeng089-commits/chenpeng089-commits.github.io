@@ -4,6 +4,7 @@ import type { Project } from '../types/project';
 import { projects } from '../data/projects';
 import { CaseImageLightbox } from './CaseImageLightbox';
 import { ProjectBackButton } from './ProjectBackButton';
+import { ProjectDetailIntro } from './ProjectDetailIntro';
 
 export function MediaProjectPage({ project }: { project: Project }) {
     const media = project.media ?? [];
@@ -14,12 +15,7 @@ export function MediaProjectPage({ project }: { project: Project }) {
     return (
         <main className="project-detail project-detail--case-study project-detail--media" id="top" aria-label={`${project.title} 案例详情`}>
             <ProjectBackButton />
-            <header className="story-intro section-shell">
-                <div className="story-intro-content">
-                    <span className="eyebrow">CASE STUDY / {project.index} · {project.context ?? project.category}</span>
-                    <h1>{project.title}</h1>
-                </div>
-            </header>
+            <ProjectDetailIntro project={project} />
             <div className="media-project-gallery section-shell">
                 {media.map((item) => item.type === 'image'
                     ? <figure className="media-project-item" key={item.src}>

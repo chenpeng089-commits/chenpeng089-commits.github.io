@@ -69,14 +69,31 @@ img {
 
 .site-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 32px;
     min-height: 88px;
     padding-inline: max(clamp(22px, 5vw, 86px), calc((100vw - 1600px) / 2));
     border-bottom: 1px solid #c9cbc5;
 }
-.site-header::after { content: ""; }
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--surface-raised);
+    font: 700 .8rem Arial, "Microsoft YaHei", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+.theme-toggle:hover { border-color: var(--accent-strong); background: var(--surface); color: var(--accent-strong); }
+.theme-toggle span:first-child { font-size: 1.1rem; line-height: 1; }
 
 .site-brand {
     display: inline-flex;
@@ -760,7 +777,9 @@ img {
         gap: 0 16px;
         padding-block: 14px 0;
     }
-    .site-header::after { display: none; }
+    .theme-toggle { margin-left: auto; }
+    .theme-toggle span:last-child { display: none; }
+    .theme-toggle { width: 40px; padding: 0; }
 
     .site-brand {
         font-size: 1.1rem;

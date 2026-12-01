@@ -1,0 +1,133 @@
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-soft: #edf2f5;
+    --line: #d9e1e6;
+    --text: #17212a;
+    --muted: #53616c;
+    --subtle: #687782;
+    --accent: #006fad;
+    --accent-strong: #006fad;
+    color: var(--text);
+    background: var(--bg);
+}
+
+[data-theme="light"] body,
+[data-theme="light"] .project-detail,
+[data-theme="light"] .project-detail--case-study,
+[data-theme="light"] .project-detail--article { color: var(--text); background: var(--bg); }
+[data-theme="light"] ::selection { color: #fff; background: var(--accent); }
+[data-theme="light"] .site-header { color: var(--text); border-color: var(--line); background: #fffffff2; box-shadow: 0 1px 0 #17212a0a; }
+[data-theme="light"] .header-nav { border-color: var(--line); }
+[data-theme="light"] .theme-toggle { background: var(--surface-soft); }
+[data-theme="light"] .brand-symbol,
+[data-theme="light"] .header-nav a:hover { color: var(--accent); }
+
+[data-theme="light"] .home-hero,
+[data-theme="light"] .home-hero--centered,
+[data-theme="light"] .home-hero--split.home-hero--centered {
+    background: linear-gradient(180deg, #f9fbfc 0%, #eef4f7 68%, var(--bg) 100%);
+}
+[data-theme="light"] .home-hero--centered::before {
+    background-image: linear-gradient(#477d961b 1px, transparent 1px), linear-gradient(90deg, #477d961b 1px, transparent 1px);
+    animation: none;
+}
+[data-theme="light"] .hero-particles { opacity: 1; mix-blend-mode: multiply; }
+[data-theme="light"] .home-hero--split.home-hero--centered .hero-copy .eyebrow { color: var(--accent); }
+[data-theme="light"] .home-hero--centered .hero-copy h1 .hero-greeting,
+[data-theme="light"] .home-hero--split.home-hero--centered .hero-role { color: var(--text); }
+[data-theme="light"] .home-hero--centered .hero-copy h1 em { color: var(--accent); }
+[data-theme="light"] .home-hero--centered .hero-copy h1:hover,
+[data-theme="light"] .home-hero--centered .hero-copy h1:hover .hero-greeting { color: #24485a; }
+[data-theme="light"] .home-hero--centered .hero-copy h1:hover em,
+[data-theme="light"] .home-hero--centered .hero-role:hover { color: #087d83; text-shadow: none; }
+[data-theme="light"] .home-hero--split .hero-gradient-text { background-image: radial-gradient(circle 180px at var(--glow-x) var(--glow-y), #087d83 0%, #006fad 48%, #17212a 85%); }
+[data-theme="light"] .home-hero--split .hero-gradient-text:hover { filter: drop-shadow(0 0 9px #006fad40); }
+[data-theme="light"] .hero-primary { color: #fff; background: var(--accent); border-color: var(--accent) !important; }
+[data-theme="light"] .hero-primary:hover { color: #fff; background: #005b90; }
+[data-theme="light"] .hero-secondary { color: var(--text); border-color: #9aaab4; }
+[data-theme="light"] .hero-secondary:hover { color: #fff; background: var(--accent); }
+
+/* The process illustration becomes a light blueprint instead of a dark card group. */
+[data-theme="light"] #process-card-fill stop:first-child { stop-color: #ffffff; }
+[data-theme="light"] #process-card-fill stop:last-child { stop-color: #eaf3f7; }
+[data-theme="light"] .process-stage { filter: none; }
+[data-theme="light"] #process-trace-stroke stop:first-child { stop-color: #087d83; }
+[data-theme="light"] #process-trace-stroke stop:nth-child(2) { stop-color: #006fad; }
+[data-theme="light"] #process-trace-stroke stop:last-child { stop-color: #087d83; }
+[data-theme="light"] .process-card-frame { stroke: #8fb4c3; stroke-opacity: 1; }
+[data-theme="light"] .process-stage text:nth-of-type(2) { fill: #17212a; }
+[data-theme="light"] .process-stage text:nth-of-type(1) { fill: #416c80; }
+[data-theme="light"] .process-stage--one path,
+[data-theme="light"] .process-stage--two path { stroke: #5c8194; opacity: .8; }
+[data-theme="light"] .process-stage--two rect:not(.process-card-frame):not(.process-card-accent) { stroke: #668da0; }
+[data-theme="light"] .process-stage--four rect:not(.process-card-frame):not(.process-card-accent) { fill: #dceef4; stroke: #4d91a8; }
+[data-theme="light"] .process-stage--four path { stroke: #126985; }
+[data-theme="light"] .process-link-base { stroke: #4b93ab; opacity: .8; }
+[data-theme="light"] .process-link { stroke-width: 4; }
+[data-theme="light"] .process-link--glow { display: none; }
+
+[data-theme="light"] .portfolio-work { background: var(--bg); }
+[data-theme="light"] .portfolio-work-heading h2 span,
+[data-theme="light"] .portfolio-card-meta .eyebrow { color: var(--accent); }
+[data-theme="light"] .portfolio-filters button,
+[data-theme="light"] .portfolio-more { color: var(--muted); border-color: var(--line); background: var(--surface); }
+[data-theme="light"] .portfolio-filters button:hover,
+[data-theme="light"] .portfolio-more:hover { color: var(--accent); border-color: var(--accent); background: #eaf5fa; }
+[data-theme="light"] .portfolio-filters button.is-active { color: #fff; border-color: var(--accent); background: var(--accent); }
+[data-theme="light"] .portfolio-card-art,
+[data-theme="light"] .portfolio-empty { border-color: var(--line); background: var(--surface); }
+[data-theme="light"] .portfolio-card--floor-25d-model .portfolio-card-art { background: #e9eef1; }
+[data-theme="light"] .portfolio-card-arrow { color: #fff; background: #17212ad9; }
+[data-theme="light"] .portfolio-card-art:hover .portfolio-card-arrow { background: var(--accent); }
+[data-theme="light"] .portfolio-card-meta h3 a:hover { color: var(--accent); }
+
+[data-theme="light"] .designer-intro,
+[data-theme="light"] .statement-section,
+[data-theme="light"] .contact-section,
+[data-theme="light"] .site-footer { color: var(--text); border-color: var(--line); background: var(--bg); }
+[data-theme="light"] .story-intro,
+[data-theme="light"] .case-study-section,
+[data-theme="light"] .next-project { border-color: var(--line); }
+[data-theme="light"] .story-back { color: var(--accent); background: #ffffffed; box-shadow: 0 8px 22px #17212a20; }
+[data-theme="light"] .story-back:hover { background: #edf7fb; }
+[data-theme="light"] .story-tags li { color: var(--muted); border-color: var(--line); }
+[data-theme="light"] .article-toc a { color: var(--muted); border-color: var(--line); }
+[data-theme="light"] .article-toc a:hover { color: var(--accent); }
+[data-theme="light"] .case-study-rich-paragraph,
+[data-theme="light"] .article-content { color: var(--muted); }
+[data-theme="light"] .case-study-rich-subheading,
+[data-theme="light"] .article-content h2,
+[data-theme="light"] .article-content h3,
+[data-theme="light"] .article-content h4,
+[data-theme="light"] .article-content h5,
+[data-theme="light"] .article-content strong { color: var(--text); border-color: var(--line); }
+[data-theme="light"] .article-content a { color: var(--accent); }
+[data-theme="light"] .article-table-scroll,
+[data-theme="light"] .article-table-scroll th,
+[data-theme="light"] .article-table-scroll td,
+[data-theme="light"] .case-study-figure,
+[data-theme="light"] .case-study-viewer { border-color: var(--line); }
+[data-theme="light"] .case-study-figure { box-shadow: none; }
+[data-theme="light"] .article-table-scroll th { color: var(--text); background: #e7f0f5; }
+[data-theme="light"] .article-table-scroll tr:nth-child(even) { background: #edf2f580; }
+[data-theme="light"] .case-study-viewer-footer { color: var(--muted); background: var(--surface); }
+[data-theme="light"] .case-study-lightbox { color-scheme: dark; }
+
+[data-theme="light"] .access-dialog { color: var(--text); border-color: var(--line); background: var(--surface); box-shadow: 0 30px 100px #17212a33; }
+[data-theme="light"] .access-dialog p,
+[data-theme="light"] .access-dialog label,
+[data-theme="light"] .access-current span,
+[data-theme="light"] .access-current small,
+[data-theme="light"] .access-log-pages { color: var(--muted); }
+[data-theme="light"] .access-dialog input,
+[data-theme="light"] .access-dialog-top button,
+[data-theme="light"] .access-duration-buttons button,
+[data-theme="light"] .access-logs-heading button,
+[data-theme="light"] .access-log-pages button,
+[data-theme="light"] .access-visitor-form > div button { color: var(--text); border-color: var(--line); background: var(--surface-soft); }
+[data-theme="light"] .access-current { border-color: var(--line); background: var(--surface-soft); }
+[data-theme="light"] .access-logs th { color: var(--text); background: #e7f0f5; }
+[data-theme="light"] .access-primary { color: #fff; background: var(--accent); }

@@ -4,6 +4,7 @@ import type { Project } from '../types/project';
 import { projects } from '../data/projects';
 import { CaseImageLightbox } from './CaseImageLightbox';
 import { ProjectBackButton } from './ProjectBackButton';
+import { ProjectDetailIntro } from './ProjectDetailIntro';
 
 export function CaseStudyPage({ project }: { project: Project }) {
     const sections = project.caseStudy ?? [];
@@ -22,16 +23,7 @@ export function CaseStudyPage({ project }: { project: Project }) {
     return (
         <main className={`project-detail project-detail--case-study project-detail--${project.slug}`} id="top" aria-label={`${project.title} 案例详情`}>
             <ProjectBackButton />
-            <header className="story-intro section-shell">
-                <div className="story-intro-content">
-                    <span className="eyebrow">CASE STUDY / {project.index} · {project.context ?? project.category}</span>
-                    <h1>{project.title}</h1>
-                    <p>{project.summary}</p>
-                    <ul className="story-tags" aria-label="设计内容">
-                        {project.services.map((service) => <li key={service}>{service}</li>)}
-                    </ul>
-                </div>
-            </header>
+            <ProjectDetailIntro project={project} />
             <div className="case-study-body">
                 {project.cover && <div className="case-study-cover section-shell">
                     <figure className="case-study-figure">

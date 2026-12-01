@@ -47,6 +47,8 @@ export interface Project {
     artLabel?: string;
     services: string[];
     cover?: string;
+    cardCover?: string;
+    cardCoverAlt?: string;
     coverFull?: string;
     coverAlt?: string;
     caseStudy?: CaseStudySection[];

@@ -1,7 +1,9 @@
-.project-detail--case-study { background: #080808; text-align: left; }
-.project-detail--case-study .story-intro-content { width: 100%; max-width: 1600px; margin-inline: auto; }
-.project-detail--case-study .story-intro h1 { max-width: 1400px; }
-.project-detail--case-study .story-intro p { max-width: 900px; }
+.project-detail--case-study { background: var(--bg); text-align: left; }
+.project-detail { --detail-first-media-gap: clamp(36px, 5vw, 72px); }
+.case-study-cover,
+.article-cover,
+.media-project-gallery,
+.detail-art-wrap { padding-top: var(--detail-first-media-gap); }
 
 .case-study-layout, .concept-layout {
     display: grid;
@@ -50,7 +52,7 @@
     scroll-margin-top: 104px;
     border-bottom: 1px solid var(--line);
 }
-.case-study-cover { padding-block: clamp(36px, 5vw, 72px); }
+.case-study-cover { padding-bottom: var(--detail-first-media-gap); }
 .case-study-section-inner { width: 100%; max-width: 1600px; margin-inline: auto; }
 .case-study-section-heading {
     max-width: 1600px;
@@ -94,8 +96,6 @@
 }
 .case-study-figure img { display: block; width: 100%; height: auto; }
 .project-detail--floor-25d-model .case-study-figure { border: 0; background: transparent; box-shadow: none; }
-.project-detail--media .story-intro { min-height: 0; padding-top: clamp(170px, 15vw, 230px); padding-bottom: clamp(24px, 4vw, 56px); border-bottom: 0; }
-.project-detail--media .story-intro h1 { margin-bottom: 0; }
 .media-project-gallery { display: grid; gap: clamp(24px, 4vw, 64px); width: 100%; margin-inline: auto; padding-bottom: clamp(64px, 7vw, 120px); }
 .media-project-item { width: 100%; margin: 0; }
 .media-project-item img, .media-project-item video { display: block; width: 100%; height: auto; }
@@ -250,13 +250,11 @@
     .concept-layout .case-story article { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-    .project-detail--media .story-intro { min-height: 0; padding-top: 190px; }
     .case-study-viewer iframe { height: 65svh; min-height: 430px; }
     .case-study-viewer-footer { flex-direction: column; gap: 8px; }
-    .project-detail--case-study .story-intro { min-height: min(66.67svh, 680px); }
     .case-study-nav-inner { min-height: 70px; gap: 26px; }
     .case-study-section { padding-block: 58px; scroll-margin-top: 130px; }
-    .case-study-cover { padding-block: 28px; }
+    .project-detail { --detail-first-media-gap: 28px; }
     .case-study-section-heading { margin-bottom: 26px; }
     .case-study-number { margin-bottom: 16px; }
     .case-study-section-heading h2 { font-size: clamp(1.8rem, 7vw, 2.7rem); }

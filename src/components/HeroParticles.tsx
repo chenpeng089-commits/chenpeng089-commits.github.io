@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-type Particle = { x: number; y: number; phase: number };
+type Particle = { x: number; y: number; phaseX: number; phaseY: number; speedX: number; speedY: number; rangeX: number; rangeY: number; size: number; opacity: number };
+
+const random = (column: number, row: number, seed: number) => {
+    const value = Math.sin(column * 127.1 + row * 311.7 + seed * 74.7) * 43758.5453;
+    return value - Math.floor(value);
+};
 
 export function HeroParticles() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -34,10 +39,25 @@ export function HeroParticles() {
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
             particles = [];
             const gap = width < 700 ? 68 : 76;
-            for (let y = gap / 2; y < height; y += gap) {
-                for (let x = gap / 2; x < width; x += gap) {
-                    const phase = Math.sin(x * .017 + y * .031);
-                    particles.push({ x: x + phase * 9, y: y + Math.cos(x * .023 - y * .019) * 9, phase });
+            for (let row = 0; row * gap < height; row++) {
+                for (let column = 0; column * gap < width; column++) {
+                    if (random(column, row, 1) < .11) continue;
+                    const addParticle = (offset: number) => {
+                        particles.push({
+                            x: (column + .5) * gap + (random(column, row, 2 + offset) - .5) * 50,
+                            y: (row + .5) * gap + (random(column, row, 3 + offset) - .5) * 50,
+                            phaseX: random(column, row, 4 + offset) * Math.PI * 2,
+                            phaseY: random(column, row, 5 + offset) * Math.PI * 2,
+                            speedX: .00045 + random(column, row, 6 + offset) * .0005,
+                            speedY: .0004 + random(column, row, 7 + offset) * .00055,
+                            rangeX: 7 + random(column, row, 8 + offset) * 9,
+                            rangeY: 6 + random(column, row, 9 + offset) * 8,
+                            size: .8 + random(column, row, 10 + offset) * .6,
+                            opacity: .11 + random(column, row, 11 + offset) * .1,
+                        });
+                    };
+                    addParticle(0);
+                    if (random(column, row, 12) > .94) addParticle(20);
                 }
             }
         };
@@ -50,29 +70,34 @@ export function HeroParticles() {
             lastDraw = time;
             energy += ((active ? 1 : 0) - energy) * .075;
             context.clearRect(0, 0, width, height);
+            const lightTheme = document.documentElement.dataset.theme === 'light';
 
             if (energy > .01) {
                 const glow = context.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, 250);
-                glow.addColorStop(0, `rgba(77, 151, 185, ${(energy * .13).toFixed(3)})`);
+                glow.addColorStop(0, lightTheme ? `rgba(35, 93, 145, ${(energy * .12).toFixed(3)})` : `rgba(77, 151, 185, ${(energy * .13).toFixed(3)})`);
                 glow.addColorStop(1, 'rgba(77, 151, 185, 0)');
                 context.fillStyle = glow;
                 context.fillRect(pointerX - 250, pointerY - 250, 500, 500);
             }
 
             for (const point of particles) {
-                const dx = energy > .01 ? point.x - pointerX : 0;
-                const dy = energy > .01 ? point.y - pointerY : 0;
+                const driftX = Math.sin(time * point.speedX + point.phaseX) * point.rangeX;
+                const driftY = Math.cos(time * point.speedY + point.phaseY) * point.rangeY;
+                const dx = energy > .01 ? point.x + driftX - pointerX : 0;
+                const dy = energy > .01 ? point.y + driftY - pointerY : 0;
                 const distance = energy > .01 ? Math.hypot(dx, dy) : 0;
                 const influence = energy > .01 ? Math.max(0, 1 - distance / 250) * energy : 0;
-                const pulse = (Math.sin(time * .0011 + point.phase * 7) + 1) / 2;
-                const drift = Math.sin(time * .0008 + point.phase * 5) * 3.5;
+                const pulse = (Math.sin(time * .0011 + point.phaseX + point.phaseY) + 1) / 2;
                 const push = 28 * influence;
-                const x = point.x + (dx / (distance || 1)) * push + drift;
-                const y = point.y + (dy / (distance || 1)) * push + Math.cos(time * .0009 + point.phase * 6) * 3.5;
-                const radius = .9 + pulse * .65 + influence * 1.8;
+                const x = point.x + driftX + (dx / (distance || 1)) * push;
+                const y = point.y + driftY + (dy / (distance || 1)) * push;
+                const radius = point.size + pulse * .55 + influence * 1.8 + (lightTheme ? .35 : 0);
                 context.beginPath();
                 context.arc(x, y, radius, 0, Math.PI * 2);
-                context.fillStyle = `rgba(158, 210, 235, ${(.15 + pulse * .22 + influence * .58).toFixed(3)})`;
+                const alpha = point.opacity + pulse * .2 + influence * .58 + (lightTheme ? .16 : 0);
+                context.fillStyle = lightTheme
+                    ? `rgba(35, 93, 145, ${alpha.toFixed(3)})`
+                    : `rgba(158, 210, 235, ${alpha.toFixed(3)})`;
                 context.fill();
             }
 

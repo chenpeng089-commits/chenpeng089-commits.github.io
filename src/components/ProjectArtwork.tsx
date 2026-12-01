@@ -6,10 +6,11 @@ interface Props {
 }
 
 export function ProjectArtwork({ project, compact = false }: Props) {
-    if (project.cover) {
+    const artwork = project.cardCover ?? project.cover;
+    if (artwork) {
         return (
             <div className={`project-art project-art--cover${compact ? ' project-art--compact' : ''}`}>
-                <img src={project.cover} alt={project.coverAlt ?? `${project.title} 案例封面`} loading="lazy" decoding="async" />
+                <img src={artwork} alt={project.cardCoverAlt ?? project.coverAlt ?? `${project.title} 案例封面`} loading="lazy" decoding="async" />
             </div>
         );
     }

@@ -9,6 +9,7 @@ import './styles/hero-split.css';
 import './styles/case-study.css';
 import './styles/article.css';
 import './styles/access.css';
+import './styles/light.css';
 
 // A fresh page load always starts at the page introduction. In-app hash navigation
 // remains available after React mounts.

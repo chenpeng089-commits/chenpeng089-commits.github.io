@@ -6,6 +6,7 @@ import type { Project } from '../types/project';
 import { projects } from '../data/projects';
 import { CaseImageLightbox } from './CaseImageLightbox';
 import { ProjectBackButton } from './ProjectBackButton';
+import { ProjectDetailIntro } from './ProjectDetailIntro';
 import case03Article from '../content/case-03.md?raw';
 
 const chapters = [
@@ -40,14 +41,7 @@ export function ArticlePage({ project }: { project: Project }) {
 
     return <main className="project-detail project-detail--article" id="top" aria-label={`${project.title} 案例详情`}>
         <ProjectBackButton />
-        <header className="article-intro section-shell">
-            <div className="article-intro-inner">
-                <span className="eyebrow">CASE STUDY / {project.index} · DESKTOP SOFTWARE</span>
-                <h1>{project.title}</h1>
-                <p>{project.summary}</p>
-                <ul className="story-tags" aria-label="文章主题">{project.services.map((service) => <li key={service}>{service}</li>)}</ul>
-            </div>
-        </header>
+        <ProjectDetailIntro project={project} />
         {project.cover && <div className="article-cover section-shell">
             <button className="article-cover-button" type="button" onClick={() => setPreviewIndex(0)} aria-label="放大查看文章封面">
                 <img src={project.cover} alt={project.coverAlt ?? `${project.title} 文章封面`} />

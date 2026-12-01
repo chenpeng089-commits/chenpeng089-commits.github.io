@@ -40,6 +40,8 @@ export const projects: Project[] = [
         summary: '将楼层模型整理为可独立发布、可嵌入业务系统的三维空间查看器，支持旋转、平移、缩放与房间联动。',
         category: '3D楼层 / 空间浏览', context: '三维模型与静态发布', kind: 'floor-3d', theme: 'orbit',
         cover: '/images/case-04-floor-cover.webp',
+        cardCover: '/images/case-04-card-cover.png',
+        cardCoverAlt: '蓝天背景中的三维办公楼层模型',
         coverFull: '/images/case-04-floor-cover.png',
         coverAlt: '三维楼层建模与发布平台空间浏览器封面',
         caseStudy: floorModelCaseStudy,
