@@ -8,7 +8,10 @@ export function ProcessIllustration() {
                     <linearGradient id="process-card-fill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#172a35"/><stop offset="1" stopColor="#0b141b"/></linearGradient>
                     <linearGradient id="process-trace-stroke" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8dc6d8"/><stop offset=".55" stopColor="#c6a9d2"/><stop offset="1" stopColor="#b8e0d7"/></linearGradient>
                     <filter id="process-shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#000" floodOpacity=".55"/></filter>
-                    <filter id="process-trace-glow"><feGaussianBlur stdDeviation="7"/></filter>
+                    <filter id="process-trace-glow" x="-50%" y="-100%" width="200%" height="300%" colorInterpolationFilters="sRGB">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="trace-blur" />
+                        <feMerge><feMergeNode in="trace-blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
                 </defs>
 
                 <g className="process-stage process-stage--one" transform="translate(35 70)" filter="url(#process-shadow)">
@@ -48,13 +51,10 @@ export function ProcessIllustration() {
 
                 <g className="process-links" fill="none" strokeLinecap="round" strokeLinejoin="round">
                     <path className="process-link-base" d="M225 145 H270 Q280 145 280 155 V175" />
-                    <path className="process-link process-link--glow process-link--one" d="M225 145 H270 Q280 145 280 155 V175" pathLength="100" />
                     <path className="process-link process-link--one" d="M225 145 H270 Q280 145 280 155 V175" pathLength="100" />
                     <path className="process-link-base" d="M400 250 H445 Q455 250 455 260 V280" />
-                    <path className="process-link process-link--glow process-link--two" d="M400 250 H445 Q455 250 455 260 V280" pathLength="100" />
                     <path className="process-link process-link--two" d="M400 250 H445 Q455 250 455 260 V280" pathLength="100" />
                     <path className="process-link-base" d="M575 355 H620 Q630 355 630 365 V385" />
-                    <path className="process-link process-link--glow process-link--three" d="M575 355 H620 Q630 355 630 365 V385" pathLength="100" />
                     <path className="process-link process-link--three" d="M575 355 H620 Q630 355 630 365 V385" pathLength="100" />
                 </g>
 

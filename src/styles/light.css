@@ -14,6 +14,8 @@
     background: var(--bg);
 }
 
+[data-theme="light"] body:has(.project-detail) { --bg: #faf9f9; }
+
 [data-theme="light"] body,
 [data-theme="light"] .project-detail,
 [data-theme="light"] .project-detail--case-study,
@@ -66,8 +68,7 @@
 [data-theme="light"] .process-stage--four rect:not(.process-card-frame):not(.process-card-accent) { fill: #dceef4; stroke: #4d91a8; }
 [data-theme="light"] .process-stage--four path { stroke: #126985; }
 [data-theme="light"] .process-link-base { stroke: #4b93ab; opacity: .8; }
-[data-theme="light"] .process-link { stroke-width: 4; }
-[data-theme="light"] .process-link--glow { display: none; }
+[data-theme="light"] .process-link { stroke-width: 4; filter: none; }
 
 [data-theme="light"] .portfolio-work { background: var(--bg); }
 [data-theme="light"] .portfolio-work-heading h2 span,
@@ -108,9 +109,7 @@
 [data-theme="light"] .article-table-scroll,
 [data-theme="light"] .article-table-scroll th,
 [data-theme="light"] .article-table-scroll td,
-[data-theme="light"] .case-study-figure,
 [data-theme="light"] .case-study-viewer { border-color: var(--line); }
-[data-theme="light"] .case-study-figure { box-shadow: none; }
 [data-theme="light"] .article-table-scroll th { color: var(--text); background: #e7f0f5; }
 [data-theme="light"] .article-table-scroll tr:nth-child(even) { background: #edf2f580; }
 [data-theme="light"] .case-study-viewer-footer { color: var(--muted); background: var(--surface); }

@@ -41,6 +41,7 @@ export interface Project {
     category: string;
     context?: string;
     kind: ProjectKind;
+    tags?: ProjectKind[];
     year?: string;
     index: string;
     theme: 'signal' | 'form' | 'frame' | 'mesh' | 'orbit' | 'stack' | 'grid' | 'wave';
@@ -58,4 +59,5 @@ export interface Project {
     outcome?: string;
     gallery?: string[];
     media?: ProjectMedia[];
+    imageSequence?: { src: string; alt: string }[];
 }

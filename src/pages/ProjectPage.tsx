@@ -19,7 +19,7 @@ export function ProjectPage() {
         return <main className="section-shell missing-page"><h1>案例尚未添加</h1><Link to="/">返回首页</Link></main>;
     }
 
-    if (project.media?.length) return <MediaProjectPage project={project} />;
+    if (project.media?.length || project.imageSequence?.length) return <MediaProjectPage project={project} />;
     if (project.caseStudy?.length) return <CaseStudyPage project={project} />;
     if (project.article) return <Suspense fallback={<main className="section-shell missing-page" aria-busy="true">案例加载中…</main>}><ArticlePage project={project} /></Suspense>;
 

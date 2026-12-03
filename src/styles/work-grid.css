@@ -76,7 +76,7 @@
 .portfolio-card-art {
     position: relative;
     display: block;
-    aspect-ratio: 1.48;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid #303030;
     border-radius: 12px;
@@ -183,7 +183,6 @@
     .portfolio-work-heading { align-items: start; flex-direction: column; gap: 12px; }
     .portfolio-work-heading > p { max-width: 520px; }
     .portfolio-grid { grid-template-columns: 1fr; }
-    .portfolio-card-art { aspect-ratio: 1.5; }
     .concept-label { font-size: clamp(3rem, 9vw, 5.5rem); }
 }
 

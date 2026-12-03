@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { NavLink } from 'react-router-dom';
 import { AccessSettings } from './AccessSettings';
@@ -7,6 +7,21 @@ export function SiteHeader() {
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [theme, setTheme] = useState<'dark' | 'light'>(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
     const clicks = useRef({ count: 0, time: 0 });
+
+    useEffect(() => {
+        const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+        const followSystem = (event: MediaQueryListEvent) => {
+            try {
+                if (window.localStorage.getItem('portfolio-theme') === 'light' || window.localStorage.getItem('portfolio-theme') === 'dark') return;
+            } catch { /* Follow the system if storage is unavailable. */ }
+            const next = event.matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = next;
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#F6F8FA' : '#0E0F11');
+            setTheme(next);
+        };
+        systemTheme.addEventListener('change', followSystem);
+        return () => systemTheme.removeEventListener('change', followSystem);
+    }, []);
 
     function toggleTheme() {
         const next = theme === 'dark' ? 'light' : 'dark';

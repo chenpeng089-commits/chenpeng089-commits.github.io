@@ -91,8 +91,8 @@
     overflow: hidden;
     border: 1px solid #ffffff1a;
     border-radius: 12px;
-    background: #878787;
-    box-shadow: 0 24px 70px #0007;
+    background: transparent;
+    box-shadow: none;
 }
 .case-study-figure img { display: block; width: 100%; height: auto; }
 .project-detail--floor-25d-model .case-study-figure { border: 0; background: transparent; box-shadow: none; }
@@ -155,6 +155,16 @@
 .case-study-viewer iframe { display: block; width: 100%; height: clamp(520px, 55vw, 780px); border: 0; }
 .case-study-viewer-footer { display: flex; justify-content: space-between; gap: 16px; padding: 14px 20px; color: var(--muted); background: #101010; font-size: .85rem; }
 .case-study-viewer-footer a { color: var(--accent-strong); }
+.project-detail .case-study-figure,
+.project-detail .article-cover-button,
+.project-detail .article-image-button,
+.project-detail .media-project-item--image,
+.project-detail .detail-art-wrap .project-art--cover {
+    overflow: hidden;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+}
 .case-study-lightbox {
     position: fixed;
     z-index: 1000;
@@ -177,7 +187,7 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    box-shadow: 0 24px 80px #000a;
+    box-shadow: none;
     cursor: default;
     touch-action: none;
     user-select: none;

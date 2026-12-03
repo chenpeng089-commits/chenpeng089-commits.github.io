@@ -66,8 +66,7 @@
 }
 .process-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
 .process-link-base { stroke: #9ac5d4; stroke-width: 2; opacity: .65; }
-.process-link { stroke: url(#process-trace-stroke); stroke-width: 5; stroke-dasharray: 26 100; }
-.process-link--glow { stroke-width: 14; filter: url(#process-trace-glow); }
+.process-link { stroke: url(#process-trace-stroke); stroke-width: 5; stroke-dasharray: 26 100; filter: url(#process-trace-glow); }
 .process-link--one { animation: process-flight-one 6s linear infinite; }
 .process-link--two { animation: process-flight-two 6s linear infinite; }
 .process-link--three { animation: process-flight-three 6s linear infinite; }

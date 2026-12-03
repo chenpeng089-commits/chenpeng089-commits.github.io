@@ -8,7 +8,17 @@
     <meta name="theme-color" content="#0E0F11">
     <meta name="description" content="陈鹏的数字产品体验作品集，展示从需求到落地的项目案例。">
     <title>Arlo Chen — 数字产品体验作品集</title>
-    <script>try{if(localStorage.getItem('portfolio-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#F6F8FA'}}catch{}</script>
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('portfolio-theme'); } catch { /* Storage may be unavailable. */ }
+            const theme = savedTheme === 'light' || savedTheme === 'dark'
+                ? savedTheme
+                : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = theme;
+            document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F6F8FA' : '#0E0F11';
+        })();
+    </script>
 </head>
 <body>
     <div id="root"></div>

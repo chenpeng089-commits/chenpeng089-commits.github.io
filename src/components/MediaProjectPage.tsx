@@ -7,7 +7,7 @@ import { ProjectBackButton } from './ProjectBackButton';
 import { ProjectDetailIntro } from './ProjectDetailIntro';
 
 export function MediaProjectPage({ project }: { project: Project }) {
-    const media = project.media ?? [];
+    const media = project.imageSequence?.map((image) => ({ type: 'image' as const, ...image })) ?? project.media ?? [];
     const images = media.filter((item) => item.type === 'image');
     const [previewIndex, setPreviewIndex] = useState<number | null>(null);
     const closePreview = useCallback(() => setPreviewIndex(null), []);
@@ -18,7 +18,7 @@ export function MediaProjectPage({ project }: { project: Project }) {
             <ProjectDetailIntro project={project} />
             <div className="media-project-gallery section-shell">
                 {media.map((item) => item.type === 'image'
-                    ? <figure className="media-project-item" key={item.src}>
+                    ? <figure className="media-project-item media-project-item--image" key={item.src}>
                         <button type="button" className="case-study-image-button" onClick={() => setPreviewIndex(images.findIndex((image) => image.src === item.src))} aria-label={`放大查看：${item.alt}`}>
                             <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                             <span className="case-study-zoom-hint" aria-hidden="true">↗ 放大查看</span>
