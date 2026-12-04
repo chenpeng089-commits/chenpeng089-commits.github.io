@@ -74,7 +74,7 @@ export const projects: Project[] = [
         coverAlt: 'CIM 产品设计总结案例封面',
         imageSequence: [
             { src: '/images/case-09-cim/01-introduction.png', alt: 'CIM 介绍与基础概念' },
-            { src: '/images/case-09-cim/02-design-elements.png', alt: 'CIM 设计要素与平台案例' },
+            { src: '/images/case-09-cim/02-design-elements.jpg', alt: 'CIM 设计要素与平台案例' },
             { src: '/images/case-09-cim/03-references.png', alt: 'CIM 设计参考与案例地址' },
         ],
         services: ['CIM 基础概念', '产品设计要素', '三维可视化', '设计参考']
